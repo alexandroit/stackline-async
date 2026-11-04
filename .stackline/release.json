@@ -8,6 +8,8 @@
   "overlays": {},
   "tests": [
     "npm ci --ignore-scripts",
-    "npm run mocha-node-test"
+    "npm run mocha-node-test",
+    "make build",
+    "npm run jsdoc"
   ]
 }

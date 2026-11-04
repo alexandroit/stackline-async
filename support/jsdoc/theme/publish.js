@@ -7,7 +7,7 @@ const fsExtra = require('fs-extra');
 const helper = require('jsdoc/util/templateHelper');
 const logger = require('jsdoc/util/logger');
 const path = require('jsdoc/path');
-const taffy = require('taffydb').taffy;
+const {taffy} = require('@jsdoc/salty');
 const template = require('jsdoc/template');
 const util = require('util');
 

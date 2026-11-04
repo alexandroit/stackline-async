@@ -2,7 +2,8 @@ var async = require('../../dist/async.js');
 var fs = require('fs-extra');
 var path = require('path');
 
-var $ = require('cheerio');
+var cheerio = require('cheerio');
+var $ = cheerio.load('');
 
 var VERSION = require('../../package.json').version;
 var docsDir = path.join(__dirname, '../../docs/v3');
@@ -44,14 +45,14 @@ function combineFakeModules(files, callback) {
     fs.readFile(path.join(docsDir, mainModuleFile), 'utf8', (fileErr, mainModuleData) => {
         if (fileErr) return callback(fileErr);
 
-        var $mainPage = $(mainModuleData);
+        var $mainPage = cheerio.load(mainModuleData).root();
         // each 'module' (category) has a separate page, with all of the
         // important information in a 'main' div. Combine all of these divs into
         // one on the actual module page (async)
         async.eachSeries(moduleFiles, (file, fileCallback) => {
             fs.readFile(path.join(docsDir, file), 'utf8', (err, moduleData) => {
                 if (err) return fileCallback(err);
-                var $modulePage = $(moduleData);
+                var $modulePage = cheerio.load(moduleData).root();
                 var moduleName = $modulePage.find(sectionTitleClass).text();
                 $modulePage.find(sectionTitleClass).attr('id', moduleName.toLowerCase());
                 $mainPage.find(mainScrollableSection).append($modulePage.find(mainScrollableSection).html());
@@ -154,7 +155,7 @@ function fixModuleLinks(files, callback) {
         var filePath = path.join(docsDir, file);
         fs.readFile(filePath, 'utf8', (err, fileData) => {
             if (err) return fileCallback(err);
-            var $file = $(applyPreCheerioFixes(fileData));
+            var $file = cheerio.load(applyPreCheerioFixes(fileData)).root();
 
             var $vDropdown = $file.find('#version-dropdown');
             $vDropdown.find('.dropdown-toggle').contents().get(0).data = 'v'+VERSION+' ';

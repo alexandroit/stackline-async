@@ -1,0 +1,7 @@
+{
+  "require": [
+    "@babel/register",
+    "test/support/setup"
+  ],
+  "ui": "bdd"
+}

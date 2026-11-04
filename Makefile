@@ -61,7 +61,7 @@ clean:
 	rm -rf perf/versions/
 
 lint:
-	eslint --fix $(LINT_FILES)
+	eslint $(LINT_FILES)
 
 # Compile the ES6 modules to singular bundles, and individual bundles
 build-bundle: build-modules $(UMD_BUNDLE) $(MJS_BUNDLE)
@@ -92,7 +92,7 @@ $(DIST):
 
 $(UMD_BUNDLE_MIN): $(UMD_BUNDLE)
 	mkdir -p "$(@D)"
-	babel-minify $< --mangle -o $@
+	terser $< --compress --mangle -o $@
 
 $(DIST)/async.js: $(UMD_BUNDLE)
 	cp $< $@

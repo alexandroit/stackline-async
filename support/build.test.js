@@ -2,7 +2,7 @@
 var methods = ["each", "waterfall", "queue", "eachSeries", "forEachOf"];
 var {expect} = require('chai');
 var {rollup} = require('rollup');
-var rollupPluginNodeResolve = require('rollup-plugin-node-resolve');
+var {nodeResolve: rollupPluginNodeResolve} = require('@rollup/plugin-node-resolve');
 var fs = require('fs');
 var {execFile} = require('child_process');
 
