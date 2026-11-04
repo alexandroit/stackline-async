@@ -1,7 +1,7 @@
 {
   "name": "@stackline/async",
   "description": "Higher-order functions and common patterns for asynchronous code",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "main": "dist/async.js",
   "author": "Caolan McMahon",
   "homepage": "https://alexandro.net/docs/vanilla/async/",
