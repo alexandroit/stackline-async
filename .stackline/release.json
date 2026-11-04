@@ -5,7 +5,9 @@
   "upstreamIntegrity": "sha512-htCUDlxyyCLMgaM3xXg0C0LW2xqfuQ6p05pCEIsXuyQ+a1koYKTuBMzRNwmybfLgvJDMd0r1LTn4+E0Ti6C2AA==",
   "upstreamCommit": "85fb18f3d319d14d893ec24648929ff0eb908768",
   "sourcePackageDirectory": ".",
-  "overlays": {},
+  "overlays": {
+    "README.md": "README.md"
+  },
   "tests": [
     "npm ci --ignore-scripts",
     "npm run mocha-node-test",
