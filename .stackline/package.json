@@ -74,5 +74,12 @@
   "module": "dist/async.mjs",
   "publishConfig": {
     "access": "public"
+  },
+  "overrides": {
+    "glob@>=9 <14.0.2": "^14.0.2",
+    "minimatch@>=7 <11.0.1": "^11.0.1",
+    "istanbul-lib-processinfo": {
+      "uuid": "11.1.1"
+    }
   }
 }
