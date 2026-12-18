@@ -51,7 +51,7 @@
     "@babel/plugin-transform-modules-commonjs": "7.29.7",
     "@babel/plugin-transform-async-generator-functions": "7.29.7",
     "@rollup/plugin-node-resolve": "16.0.3",
-    "terser": "5.49.0",
+    "terser": "5.51.4",
     "@jsdoc/salty": "0.2.12"
   },
   "scripts": {
@@ -70,10 +70,13 @@
     ]
   },
   "overrides": {
-    "glob@>=9 <14.0.2": "^14.0.2",
     "minimatch@>=7 <11.0.1": "^11.0.1",
     "istanbul-lib-processinfo": {
       "uuid": "11.1.1"
-    }
+    },
+    "glob@>=9 <14.0.9": "^14.0.9",
+    "css-what@>=6.0.0 <7.0.0": "8.1.0",
+    "glob@>=7.0.0 <8.0.0": "14.0.9",
+    "sha.js@>=2.0.0 <3.0.0": "2.4.12"
   }
 }
